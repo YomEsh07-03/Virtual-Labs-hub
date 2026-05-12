@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Labs | MIT Academy of Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mitaoe-blue: #0a1f44;
+            --mitaoe-red: #d32f2f;
+            --mitaoe-gold: #fbc02d;
+            --bg-light: #f4f7f6;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--mitaoe-red);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            min-width: 50px;
+            background-color: #eee;
+            border-radius: 4px;
+        }
+
+        .header-title {
+            color: var(--mitaoe-blue);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(10, 31, 68, 0.85), rgba(10, 31, 68, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero-logo-box {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            color: var(--mitaoe-blue);
+            font-weight: 800;
+            font-size: 1.8rem;
+            border-bottom: 5px solid var(--mitaoe-red);
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-transform: uppercase;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 60px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            color: var(--mitaoe-blue);
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background-color: var(--mitaoe-red);
+        }
+
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .lab-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e0e0e0;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 4px solid var(--mitaoe-gold);
+        }
+
+        .card-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            color: var(--mitaoe-blue);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .btn-launch {
+            align-self: flex-start;
+            background-color: var(--mitaoe-red);
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            text-align: center;
+        }
+
+        footer {
+            background-color: var(--mitaoe-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: auto;
+        }
+
+        .footer-credits span {
+            color: var(--mitaoe-gold);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://mitaoe.ac.in/assets/images/logo.png" alt="MITAOE" class="logo-img" onerror="this.style.display='none'">
+            <div class="header-title">Virtual Labs Hub</div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-logo-box">MITAOE</div>
+        <h1>MIT Academy of Engineering</h1>
+        <p>Official Virtual Laboratory Simulator Hub. Precision experiments designed for interactive engineering education.</p>
+    </div>
+
+    <main class="main-content">
+        <div class="section-header">
+            <h2>Available Simulators</h2>
+        </div>
+
+        <div class="labs-grid">
+            <div class="lab-card">
+                <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Optics">
+                <div class="card-content">
+                    <h3 class="card-title">Diffraction Grating</h3>
+                    <p class="card-text">Wavelength calculation of spectral bands using diffraction interference.</p>
+                    <a href="https://yomesh07-03.github.io/Virtual-Labs-For-MITAOE/" target="_blank" class="btn-launch">Launch Simulator</a>
+                </div>
+            </div>
+
+            <div class="lab-card">
+                <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Physics">
+                <div class="card-content">
+                    <h3 class="card-title">Simple Harmonic Motion</h3>
+                    <p class="card-text">Analyze periodic motion dynamics and phase differences in pendulum systems.</p>
+                    <a href="https://omkarneharkar1238-web.github.io/SHM-virtual-lab/frontend/" target="_blank" class="btn-launch">Launch Simulator</a>
+                </div>
+            </div>
+
+            <div class="lab-card">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Interference">
+                <div class="card-content">
+                    <h3 class="card-title">Interference Analysis</h3>
+                    <p class="card-text">Explore light wave interference phenomena under controlled virtual conditions.</p>
+                    <a href="https://codler-cud.github.io/phy-lab-2/" target="_blank" class="btn-launch">Launch Simulator</a>
+                </div>
+            </div>
+
+            <div class="lab-card">
+                <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Suite">
+                <div class="card-content">
+                    <h3 class="card-title">General Physics Suite</h3>
+                    <p class="card-text">Comprehensive suite of fundamental physics experiments for data collection.</p>
+                    <a href="https://bhushan-bathe.github.io/physics-vlab/" target="_blank" class="btn-launch">Launch Simulator</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 MIT Academy of Engineering. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Platform Architecture by <span>Yomesh Nitin Raut</span></p>
+        </div>
+    </footer>
+
+</body>
+</html>
