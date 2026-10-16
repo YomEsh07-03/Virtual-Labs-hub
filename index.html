@@ -3,281 +3,1052 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Labs | MIT Academy of Engineering</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Official Virtual Laboratory Simulator Hub for Engineering Physics (AS106L) at MIT Academy of Engineering (MITAOE), Alandi, Pune.">
+    <title>Virtual Labs Hub | MIT Academy of Engineering (MITAOE)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* ==========================================================================
+           MITAOE Official Brand Design System & Tokens (mitaoe.ac.in Reference)
+           ========================================================================== */
         :root {
-            --mitaoe-blue: #0a1f44;
-            --mitaoe-red: #d32f2f;
-            --mitaoe-gold: #fbc02d;
-            --bg-light: #f4f7f6;
-            --text-dark: #333333;
-            --text-light: #ffffff;
+            /* Official MITAOE Brand Palette */
+            --mitaoe-navy: #002147;          /* Deep Academic Navy */
+            --mitaoe-navy-dark: #00152e;     /* Footer & Hero Deep Contrast */
+            --mitaoe-navy-light: #0d3868;    /* Interactive Navy Accent */
+            --mitaoe-crimson: #c62828;       /* MITAOE Primary Crimson Red */
+            --mitaoe-crimson-hover: #a51d1d; /* Button Hover State */
+            --mitaoe-gold: #f5a623;          /* MITAOE Saffron/Gold Emblem Accent */
+            --mitaoe-gold-soft: #fef7e6;     /* Badge Background Tint */
+
+            /* Neutral & Surface Tokens */
+            --bg-body: #f4f6f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #edf1f7;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --text-inverse: #ffffff;
+            --border-color: #e2e8f0;
+
+            /* Elevation, Radius & Layout */
+            --shadow-sm: 0 1px 3px rgba(0, 33, 71, 0.06), 0 1px 2px rgba(0, 33, 71, 0.04);
+            --shadow-md: 0 6px 16px -2px rgba(0, 33, 71, 0.08), 0 2px 6px -1px rgba(0, 33, 71, 0.04);
+            --shadow-lg: 0 18px 36px -4px rgba(0, 33, 71, 0.14), 0 6px 12px -2px rgba(0, 33, 71, 0.06);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --container-max: 1320px;
+            --transition-base: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        * {
+        /* ==========================================================================
+           Reset & Accessibility Base
+           ========================================================================== */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        header {
-            background-color: #ffffff;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 15px 50px;
+        /* Keyboard Focus Ring */
+        :focus-visible {
+            outline: 3px solid var(--mitaoe-gold);
+            outline-offset: 2px;
+        }
+
+        /* Skip to Content Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--mitaoe-crimson);
+            color: var(--text-inverse);
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            z-index: 9999;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 12px;
+        }
+
+        /* ==========================================================================
+           Top Institutional Utility Bar
+           ========================================================================== */
+        .utility-bar {
+            background-color: var(--mitaoe-navy-dark);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.78rem;
+            padding: 8px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .utility-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+
+        .utility-badges {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .accreditation-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .accreditation-pill::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--mitaoe-gold);
+        }
+
+        .utility-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-base);
+        }
+
+        .utility-links a:hover {
+            color: var(--mitaoe-gold);
+        }
+
+        /* ==========================================================================
+           Primary Sticky Header & Official MITAOE Brand Identity
+           ========================================================================== */
+        header {
+            background-color: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 3px solid var(--mitaoe-red);
+            border-bottom: 3px solid var(--mitaoe-crimson);
         }
 
-        .logo-container {
+        .header-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand-link {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
         }
 
         .logo-img {
-            height: 50px;
-            min-width: 50px;
-            background-color: #eee;
-            border-radius: 4px;
+            height: 52px;
+            width: auto;
+            max-width: 210px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Crisp SVG Official Crest Fallback */
+        .logo-fallback-crest {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .crest-shield {
+            width: 46px;
+            height: 46px;
+            background: var(--mitaoe-navy);
+            border: 2px solid var(--mitaoe-gold);
+            border-bottom: 4px solid var(--mitaoe-crimson);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-inverse);
+            font-weight: 800;
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .crest-shield span {
+            color: var(--mitaoe-gold);
+            font-size: 0.62rem;
+            font-weight: 700;
+        }
+
+        .brand-divider {
+            width: 1.5px;
+            height: 38px;
+            background-color: var(--border-color);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-dept {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--mitaoe-crimson);
         }
 
         .header-title {
-            color: var(--mitaoe-blue);
-            font-size: 1.5rem;
+            color: var(--mitaoe-navy);
+            font-size: 1.25rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: -0.2px;
+            line-height: 1.2;
         }
 
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-pill {
+            text-decoration: none;
+            color: var(--mitaoe-navy);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-subtle);
+            transition: all var(--transition-base);
+        }
+
+        .nav-pill:hover {
+            background-color: var(--mitaoe-navy);
+            color: var(--text-inverse);
+        }
+
+        /* ==========================================================================
+           Hero Section
+           ========================================================================== */
         .hero-section {
-            background: linear-gradient(rgba(10, 31, 68, 0.85), rgba(10, 31, 68, 0.85)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-            height: 450px;
+            background:
+                linear-gradient(135deg, rgba(0, 21, 46, 0.94) 0%, rgba(0, 33, 71, 0.88) 60%, rgba(198, 40, 40, 0.78) 100%),
+                url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--text-inverse);
+            padding: 64px 24px 56px;
+            position: relative;
+            border-bottom: 4px solid var(--mitaoe-gold);
+        }
+
+        .hero-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             text-align: center;
-            color: var(--text-light);
-            padding: 0 20px;
         }
 
-        .hero-logo-box {
-            background: white;
-            padding: 15px 30px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            color: var(--mitaoe-blue);
-            font-weight: 800;
-            font-size: 1.8rem;
-            border-bottom: 5px solid var(--mitaoe-red);
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(245, 166, 35, 0.45);
+            color: var(--mitaoe-gold);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
         }
 
         .hero-section h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            text-transform: uppercase;
+            font-size: clamp(1.85rem, 4vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+            max-width: 900px;
         }
 
         .hero-section p {
-            font-size: 1.2rem;
-            max-width: 800px;
+            font-size: clamp(0.98rem, 1.6vw, 1.15rem);
+            max-width: 740px;
             font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
         }
 
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(130px, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 680px;
+            background: rgba(0, 21, 46, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-md);
+            padding: 16px 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--mitaoe-gold);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           Main Content & Controls Bar
+           ========================================================================== */
         .main-content {
             flex: 1;
-            padding: 60px 50px;
-            max-width: 1400px;
+            padding: 48px 24px 72px;
+            max-width: var(--container-max);
             margin: 0 auto;
             width: 100%;
         }
 
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
         .section-header {
-            text-align: center;
-            margin-bottom: 50px;
+            text-align: left;
+        }
+
+        .section-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--mitaoe-crimson);
+            margin-bottom: 4px;
         }
 
         .section-header h2 {
-            color: var(--mitaoe-blue);
-            font-size: 2.5rem;
+            color: var(--mitaoe-navy);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 700;
             position: relative;
-            display: inline-block;
-            padding-bottom: 10px;
         }
 
-        .section-header h2::after {
-            content: '';
+        .results-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .search-wrapper {
+            position: relative;
+            min-width: 260px;
+            flex: 0 1 320px;
+        }
+
+        .search-icon {
             position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60%;
-            height: 4px;
-            background-color: var(--mitaoe-red);
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            pointer-events: none;
         }
 
+        .search-input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background-color: var(--bg-surface);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--mitaoe-navy);
+            box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.12);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--mitaoe-navy);
+            color: var(--mitaoe-navy);
+        }
+
+        .tab-btn.active {
+            background: var(--mitaoe-navy);
+            border-color: var(--mitaoe-navy);
+            color: var(--text-inverse);
+        }
+
+        /* ==========================================================================
+           Experiment Cards Grid
+           ========================================================================== */
         .labs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
         }
 
         .lab-card {
-            background: #ffffff;
-            border-radius: 8px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
             display: flex;
             flex-direction: column;
-            border: 1px solid #e0e0e0;
+            border: 1px solid var(--border-color);
+            position: relative;
         }
 
         .lab-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(0, 33, 71, 0.25);
         }
 
-        .card-img {
-            height: 200px;
+        .card-media {
+            position: relative;
+            height: 195px;
             width: 100%;
-            object-fit: cover;
+            overflow: hidden;
+            background-color: var(--mitaoe-navy);
             border-bottom: 4px solid var(--mitaoe-gold);
         }
 
+        .card-img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .lab-card:hover .card-img {
+            transform: scale(1.04);
+        }
+
+        .card-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .badge-practical {
+            background: rgba(0, 21, 46, 0.88);
+            color: var(--text-inverse);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-left: 3px solid var(--mitaoe-gold);
+        }
+
+        .badge-domain {
+            background: var(--bg-surface);
+            color: var(--mitaoe-navy);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
         .card-content {
-            padding: 25px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
 
-        .card-title {
-            color: var(--mitaoe-blue);
-            font-size: 1.25rem;
+        .card-subtitle {
+            font-size: 0.76rem;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mitaoe-crimson);
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            color: var(--mitaoe-navy);
+            font-size: 1.18rem;
+            font-weight: 700;
+            line-height: 1.35;
             margin-bottom: 10px;
         }
 
         .card-text {
-            color: #666;
-            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
             line-height: 1.6;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             flex: 1;
         }
 
-        .btn-launch {
-            align-self: flex-start;
-            background-color: var(--mitaoe-red);
-            color: var(--text-light);
-            text-decoration: none;
-            padding: 12px 25px;
-            border-radius: 4px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            width: 100%;
-            text-align: center;
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            padding-top: 12px;
+            margin-bottom: 16px;
+            border-top: 1px dashed var(--border-color);
         }
 
-        footer {
-            background-color: var(--mitaoe-blue);
-            color: var(--text-light);
+        .btn-launch {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--mitaoe-crimson);
+            color: var(--text-inverse);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            width: 100%;
             text-align: center;
-            padding: 30px 20px;
+            transition: background-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+        }
+
+        .btn-launch:hover {
+            background-color: var(--mitaoe-crimson-hover);
+            box-shadow: 0 4px 12px rgba(198, 40, 40, 0.28);
+        }
+
+        .btn-launch:active {
+            transform: translateY(1px);
+        }
+
+        .btn-launch svg {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-base);
+        }
+
+        .btn-launch:hover svg {
+            transform: translate(2px, -2px);
+        }
+
+        /* Empty Filter State */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 48px 24px;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h3 {
+            color: var(--mitaoe-navy);
+            margin-bottom: 6px;
+        }
+
+        /* ==========================================================================
+           Footer
+           ========================================================================== */
+        footer {
+            background-color: var(--mitaoe-navy-dark);
+            color: var(--text-inverse);
+            padding: 40px 24px 28px;
             margin-top: auto;
+            border-top: 4px solid var(--mitaoe-crimson);
+        }
+
+        .footer-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-inverse);
+            margin-bottom: 4px;
+        }
+
+        .footer-brand p {
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .footer-bottom {
+            max-width: var(--container-max);
+            margin: 20px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.75);
         }
 
         .footer-credits span {
             color: var(--mitaoe-gold);
             font-weight: 600;
         }
+
+        /* ==========================================================================
+           Responsive Breakpoints & Reduced Motion
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .utility-container {
+                justify-content: center;
+                text-align: center;
+            }
+            .utility-links {
+                display: none;
+            }
+            .header-container {
+                padding: 12px 16px;
+            }
+            .brand-divider {
+                display: none;
+            }
+            .header-nav {
+                display: none;
+            }
+            .hero-section {
+                padding: 48px 16px 40px;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 14px;
+            }
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-wrapper {
+                flex: 1 1 auto;
+                min-width: 100%;
+            }
+            .footer-container,
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
 
+    <a href="#simulators" class="skip-link">Skip to Virtual Simulators</a>
+
+    <!-- Official Institutional Top Bar -->
+    <div class="utility-bar" role="region" aria-label="Institutional Information">
+        <div class="utility-container">
+            <div class="utility-badges">
+                <span class="accreditation-pill">An Autonomous Institute Affiliated to SPPU</span>
+                <span class="accreditation-pill">NAAC 'A' Grade &amp; NBA Accredited</span>
+            </div>
+            <div class="utility-links">
+                <a href="https://mitaoe.ac.in/" target="_blank" rel="noopener noreferrer">Official MITAOE Portal &nearr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Main Header with Multi-Stage Logo Fallback -->
     <header>
-        <div class="logo-container">
-            <img src="https://mitaoe.ac.in/assets/images/logo.png" alt="MITAOE" class="logo-img" onerror="this.style.display='none'">
-            <div class="header-title">Virtual Labs Hub</div>
+        <div class="header-container">
+            <a href="https://mitaoe.ac.in/" target="_blank" rel="noopener noreferrer" class="brand-link" aria-label="MIT Academy of Engineering Official Website">
+                <div class="logo-wrapper">
+                    <img
+                        src="https://mitaoe.ac.in/assets/images/MITAOE-logo.webp"
+                        alt="MIT Academy of Engineering Logo"
+                        class="logo-img"
+                        onerror="if(!this.dataset.triedPng){this.dataset.triedPng='true';this.src='https://mitaoe.ac.in/assets/images/logo.png';}else if(!this.dataset.triedNew){this.dataset.triedNew='true';this.src='https://mitaoe.ac.in/assets/images/new-logo.png';}else{this.style.display='none';document.getElementById('logoFallback').style.display='flex';}"
+                    >
+                    <div id="logoFallback" class="logo-fallback-crest" aria-hidden="true">
+                        <div class="crest-shield">
+                            MITAOE
+                            <span>PUNE</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="brand-divider" aria-hidden="true"></div>
+                <div class="brand-text">
+                    <span class="brand-dept">School of Humanities &amp; Engineering Sciences</span>
+                    <span class="header-title">Virtual Labs Hub</span>
+                </div>
+            </a>
+
+            <nav class="header-nav" aria-label="Primary Navigation">
+                <a href="#simulators" class="nav-pill">Simulators</a>
+                <a href="https://mitaoe.ac.in/" target="_blank" rel="noopener noreferrer" class="nav-pill">MITAOE Home</a>
+            </nav>
         </div>
     </header>
 
-    <div class="hero-section">
-        <div class="hero-logo-box">MITAOE</div>
-        <h1>MIT Academy of Engineering</h1>
-        <p>Official Virtual Laboratory Simulator Hub. Precision experiments designed for interactive engineering education.</p>
-    </div>
+    <!-- Hero Banner -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-container">
+            <div class="hero-badge">Course Code: AS106L &bull; Engineering Physics Laboratory</div>
+            <h1 id="hero-heading">MIT Academy of Engineering</h1>
+            <p>Interactive Virtual Laboratory Simulator Hub. Conduct precision optics, wave interference, and periodic motion experiments aligned with the First-Year B.Tech Engineering Physics curriculum.</p>
+            <div class="hero-stats" role="list" aria-label="Laboratory Overview">
+                <div class="stat-item" role="listitem">
+                    <span class="stat-value">4 Modules</span>
+                    <span class="stat-label">Active Simulators</span>
+                </div>
+                <div class="stat-item" role="listitem">
+                    <span class="stat-value">AS106L / NEP</span>
+                    <span class="stat-label">Syllabus Aligned</span>
+                </div>
+                <div class="stat-item" role="listitem">
+                    <span class="stat-value">24 / 7</span>
+                    <span class="stat-label">Browser Access</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <main class="main-content">
-        <div class="section-header">
-            <h2>Available Simulators</h2>
+    <!-- Main Simulator Directory -->
+    <main id="simulators" class="main-content">
+        <div class="controls-bar">
+            <div class="section-header">
+                <div class="section-eyebrow">First-Year B.Tech Practicals</div>
+                <h2>Engineering Physics Simulators</h2>
+                <div id="resultsMeta" class="results-meta">Showing 4 of 4 experiments</div>
+            </div>
+
+            <div class="filter-controls">
+                <div class="search-wrapper">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+                    </svg>
+                    <input
+                        type="search"
+                        id="labSearch"
+                        class="search-input"
+                        placeholder="Search experiment, apparatus, or topic..."
+                        aria-label="Search virtual lab experiments"
+                    >
+                </div>
+
+                <div class="category-tabs" role="tablist" aria-label="Filter experiments by physics domain">
+                    <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Labs</button>
+                    <button type="button" class="tab-btn" data-filter="optics" role="tab" aria-selected="false">Wave Optics</button>
+                    <button type="button" class="tab-btn" data-filter="mechanics" role="tab" aria-selected="false">Oscillations</button>
+                    <button type="button" class="tab-btn" data-filter="polarization" role="tab" aria-selected="false">Polarization &amp; Suite</button>
+                </div>
+            </div>
         </div>
 
-        <div class="labs-grid">
-            <div class="lab-card">
-                <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Optics">
-                <div class="card-content">
-                    <h3 class="card-title">Diffraction Grating</h3>
-                    <p class="card-text">Wavelength calculation of spectral bands using diffraction interference.</p>
-                    <a href="https://yomesh07-03.github.io/Virtual-Labs-For-MITAOE/" target="_blank" class="btn-launch">Launch Simulator</a>
+        <div class="labs-grid" id="labsGrid">
+            <!-- Experiment 1: Diffraction Grating -->
+            <article class="lab-card" data-category="optics">
+                <div class="card-media">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Laser diffraction spectrum beams in an optics lab" loading="lazy">
+                    <div class="card-badges">
+                        <span class="badge-practical">Practical 01</span>
+                        <span class="badge-domain">Wave Optics</span>
+                    </div>
                 </div>
-            </div>
+                <div class="card-content">
+                    <div class="card-subtitle">Diffraction of Light Waves</div>
+                    <h3 class="card-title">Diffraction Grating (Laser &amp; White Light Spectrum)</h3>
+                    <p class="card-text">Determination of the line density (N) of a diffraction grating using a monochromatic laser source and calculation of wavelengths across visible spectral bands.</p>
+                    <div class="card-meta">
+                        <span>Apparatus: Laser Source &amp; Grating</span>
+                        <span>Duration: 2 Hours</span>
+                    </div>
+                    <a href="https://yomesh07-03.github.io/Virtual-Labs-For-MITAOE/" target="_blank" rel="noopener noreferrer" class="btn-launch">
+                        <span>Launch Simulator</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
 
-            <div class="lab-card">
-                <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Physics">
-                <div class="card-content">
-                    <h3 class="card-title">Simple Harmonic Motion</h3>
-                    <p class="card-text">Analyze periodic motion dynamics and phase differences in pendulum systems.</p>
-                    <a href="https://omkarneharkar1238-web.github.io/SHM-virtual-lab/frontend/" target="_blank" class="btn-launch">Launch Simulator</a>
+            <!-- Experiment 2: Phase & Phase Difference in SHM -->
+            <article class="lab-card" data-category="mechanics">
+                <div class="card-media">
+                    <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Simple pendulum harmonic motion apparatus" loading="lazy">
+                    <div class="card-badges">
+                        <span class="badge-practical">Practical 02</span>
+                        <span class="badge-domain">Oscillations</span>
+                    </div>
                 </div>
-            </div>
+                <div class="card-content">
+                    <div class="card-subtitle">Phase &amp; Phase-Difference</div>
+                    <h3 class="card-title">Simple Harmonic Motion (Simple Pendulum)</h3>
+                    <p class="card-text">Determination of the phase difference between two given positions on the path of a simple pendulum executing periodic simple harmonic motion.</p>
+                    <div class="card-meta">
+                        <span>Apparatus: Simple Pendulum Setup</span>
+                        <span>Duration: 2 Hours</span>
+                    </div>
+                    <a href="https://omkarneharkar1238-web.github.io/SHM-virtual-lab/frontend/" target="_blank" rel="noopener noreferrer" class="btn-launch">
+                        <span>Launch Simulator</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
 
-            <div class="lab-card">
-                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Interference">
-                <div class="card-content">
-                    <h3 class="card-title">Interference Analysis</h3>
-                    <p class="card-text">Explore light wave interference phenomena under controlled virtual conditions.</p>
-                    <a href="https://codler-cud.github.io/phy-lab-2/" target="_blank" class="btn-launch">Launch Simulator</a>
+            <!-- Experiment 3: Interference of Light Waves -->
+            <article class="lab-card" data-category="optics">
+                <div class="card-media">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Optical interference fringe analysis setup" loading="lazy">
+                    <div class="card-badges">
+                        <span class="badge-practical">Practical 03</span>
+                        <span class="badge-domain">Interferometry</span>
+                    </div>
                 </div>
-            </div>
+                <div class="card-content">
+                    <div class="card-subtitle">Division of Amplitude of Light Waves</div>
+                    <h3 class="card-title">Newton's Rings &amp; Michelson Interferometer</h3>
+                    <p class="card-text">Determination of the radius of curvature of a plano-convex lens using Newton's Rings apparatus and sodium light wavelength calculation via interference fringes.</p>
+                    <div class="card-meta">
+                        <span>Apparatus: Travelling Microscope &amp; Lens</span>
+                        <span>Duration: 2 Hours</span>
+                    </div>
+                    <a href="https://codler-cud.github.io/phy-lab-2/" target="_blank" rel="noopener noreferrer" class="btn-launch">
+                        <span>Launch Simulator</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
 
-            <div class="lab-card">
-                <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Suite">
-                <div class="card-content">
-                    <h3 class="card-title">General Physics Suite</h3>
-                    <p class="card-text">Comprehensive suite of fundamental physics experiments for data collection.</p>
-                    <a href="https://bhushan-bathe.github.io/physics-vlab/" target="_blank" class="btn-launch">Launch Simulator</a>
+            <!-- Experiment 4: Engineering Physics Virtual Lab Suite -->
+            <article class="lab-card" data-category="polarization">
+                <div class="card-media">
+                    <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Precision engineering physics laboratory instrumentation" loading="lazy">
+                    <div class="card-badges">
+                        <span class="badge-practical">Practical 04</span>
+                        <span class="badge-domain">Multi-Experiment Suite</span>
+                    </div>
                 </div>
+                <div class="card-content">
+                    <div class="card-subtitle">Polarization, Quantum &amp; Wave Phenomena</div>
+                    <h3 class="card-title">Engineering Physics Virtual Lab (Malus' &amp; Brewster's Law)</h3>
+                    <p class="card-text">Comprehensive simulator suite covering verification of Malus' Law, refractive index determination via Brewster's angle, and fundamental Engineering Physics practicals.</p>
+                    <div class="card-meta">
+                        <span>Apparatus: Polarizer-Analyzer &amp; Optics Bench</span>
+                        <span>Duration: Multi-Module</span>
+                    </div>
+                    <a href="https://bhushan-bathe.github.io/physics-vlab/" target="_blank" rel="noopener noreferrer" class="btn-launch">
+                        <span>Launch Simulator</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                        </svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Empty State for Search / Filter -->
+            <div id="emptyState" class="empty-state" role="status" aria-live="polite">
+                <h3>No matching experiments found</h3>
+                <p>Try clearing your search term or selecting "All Labs" above.</p>
             </div>
         </div>
     </main>
 
+    <!-- Institutional Footer -->
     <footer>
-        <div class="footer-content">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>MIT Academy of Engineering (MITAOE), Alandi, Pune</h4>
+                <p>School of Humanities and Engineering Sciences &bull; Department of Applied Sciences (Engineering Physics)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
             <p>&copy; 2026 MIT Academy of Engineering. All Rights Reserved.</p>
-            <p style="font-size: 0.8rem; margin-top: 5px;">Platform Architecture by <span>Yomesh Nitin Raut</span></p>
+            <p class="footer-credits">Platform Architecture by <span>Yomesh Nitin Raut</span></p>
         </div>
     </footer>
 
+    <!-- Interactive Filtering & Live Feedback Script -->
+    <script>
+        (function () {
+            const searchInput = document.getElementById('labSearch');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const cards = document.querySelectorAll('.lab-card');
+            const emptyState = document.getElementById('emptyState');
+            const resultsMeta = document.getElementById('resultsMeta');
+
+            let activeCategory = 'all';
+
+            function filterLabs() {
+                const query = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(function (card) {
+                    const category = card.getAttribute('data-category');
+                    const textContent = card.textContent.toLowerCase();
+                    const matchesCategory = activeCategory === 'all' || category === activeCategory;
+                    const matchesSearch = !query || textContent.includes(query);
+
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+                resultsMeta.textContent = `Showing ${visibleCount} of ${cards.length} experiments`;
+            }
+
+            searchInput.addEventListener('input', filterLabs);
+
+            tabButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    tabButtons.forEach(function (b) {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    activeCategory = btn.getAttribute('data-filter');
+                    filterLabs();
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
